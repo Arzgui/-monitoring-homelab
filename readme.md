@@ -152,3 +152,11 @@ and observed real-time detection.
 - PromQL query `100 - (avg by(instance) 
   (rate(windows_cpu_time_total{mode="idle"}[5m])) * 100)` 
   correctly computes Windows CPU usage
+
+### Screenshots
+
+**Pic CPU Windows (windows_exporter) — montée à ~90%**
+![Incident CPU Windows](screenshots/incident-windows.png)
+
+**Comparaison node_exporter (conteneur Linux) — valeurs entre 0.5 et 0.63**
+![Incident node exporter](screenshots/incident-node.png)
