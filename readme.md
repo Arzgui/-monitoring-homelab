@@ -107,3 +107,48 @@ Access:
 ### Context
 
 This project follows my internship at Natsu S.A.S where I used Fluent Bit and OpenSearch to detect anomalies in Windows events. I wanted to extend my monitoring knowledge by exploring the metrics layer with Prometheus and Grafana.
+
+## Simulation d'incident / Incident simulation
+
+### 🇫🇷 Français
+
+**Contexte**  
+Pour valider le stack de monitoring, j'ai simulé une montée en charge CPU 
+et observé la détection en temps réel.
+
+**Ce que j'ai fait**
+- Lancé un stress test CPU via PowerShell (4 workers en boucle infinie)
+- Observé la montée du CPU de ~5% à ~90% sur le dashboard Grafana
+- Vérifié le déclenchement de la règle d'alerte (seuil > 80%)
+- Stoppé le stress test et observé le retour à la normale
+
+**Ce que j'ai appris**
+- Différence entre métriques Linux (node_exporter) et Windows (windows_exporter)
+- node_exporter dans Docker monitore le conteneur Linux, pas la machine Windows hôte
+- windows_exporter installé sur l'hôte + host.docker.internal permet de monitorer 
+  la vraie machine Windows
+- La requête PromQL `100 - (avg by(instance) 
+  (rate(windows_cpu_time_total{mode="idle"}[5m])) * 100)` 
+  calcule correctement l'utilisation CPU Windows
+
+---
+
+### 🇬🇧 English
+
+**Context**  
+To validate the monitoring stack, I simulated a CPU spike 
+and observed real-time detection.
+
+**What I did**
+- Ran a CPU stress test via PowerShell (4 infinite loop workers)
+- Observed CPU rise from ~5% to ~90% on the Grafana dashboard
+- Verified alert rule triggered correctly (threshold > 80%)
+- Stopped the stress test and observed recovery
+
+**What I learned**
+- Difference between Linux metrics (node_exporter) and Windows (windows_exporter)
+- node_exporter running in Docker monitors the Linux container, not the Windows host
+- windows_exporter on the host + host.docker.internal enables real Windows monitoring
+- PromQL query `100 - (avg by(instance) 
+  (rate(windows_cpu_time_total{mode="idle"}[5m])) * 100)` 
+  correctly computes Windows CPU usage
