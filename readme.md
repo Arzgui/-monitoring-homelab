@@ -8,7 +8,7 @@
 
 ### Présentation
 
-Stack d'observabilité complet déployé localement via Docker Compose.  
+Environnement d’observabilité local déployé avec Docker Compose. Les métriques convergent vers Prometheus et les logs vers Loki, puis Grafana interroge les deux sources.  
 Objectif : comprendre les fondamentaux de l'observabilité — collecte de métriques, collecte de logs, visualisation et alerting.
 
 ### Stack technique
@@ -48,7 +48,7 @@ Fluent Bit ──→ Loki ──────────────────
 
 ```bash
 git clone https://github.com/Arzgui/-monitoring-homelab
-cd -monitoring-homelab
+cd ./-monitoring-homelab
 docker compose up -d
 ```
 
@@ -145,7 +145,7 @@ Fluent Bit ──→ Loki ──────────────────
 
 ```bash
 git clone https://github.com/Arzgui/-monitoring-homelab
-cd -monitoring-homelab
+cd ./-monitoring-homelab
 docker compose up -d
 ```
 
